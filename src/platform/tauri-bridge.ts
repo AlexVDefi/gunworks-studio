@@ -1,9 +1,13 @@
 import { invoke } from '@tauri-apps/api/core';
 import { open, save } from '@tauri-apps/plugin-dialog';
 import { openUrl } from '@tauri-apps/plugin-opener';
+import { relaunch } from '@tauri-apps/plugin-process';
+import { check, type Update } from '@tauri-apps/plugin-updater';
 import type { NativeBridge, NativeStat } from './native-fs';
 
 export interface WalkEntry { rel: string; dir: boolean; size: number }
+
+export interface AppUpdate { version: string; manual: boolean }
 
 export interface DesktopBridge extends NativeBridge {
   writeFile(path: string, bytes: Uint8Array): Promise<string>;
@@ -14,9 +18,12 @@ export interface DesktopBridge extends NativeBridge {
   linkDir(): Promise<string>;
   survivorApp(): Promise<string | null>;
   openUrl(url: string): Promise<void>;
+  checkUpdate(): Promise<AppUpdate | null>;
+  installUpdate(onProgress: (progress: number | null) => void): Promise<void>;
 }
 
 const grantRoot = (path: string) => invoke<string>('grant_root', { path });
+let pendingUpdate: Update | null = null;
 const parentOf = (path: string) => path.replace(/[\\/][^\\/]*$/, '') || path;
 const withExt = (path: string, ext: string) => (path.toLowerCase().endsWith(`.${ext}`) ? path : `${path}.${ext}`);
 
@@ -60,6 +67,22 @@ export const tauriBridge: DesktopBridge = {
   linkDir: () => invoke<string>('link_dir'),
   survivorApp: () => invoke<string | null>('survivor_app'),
   openUrl: (url) => openUrl(url),
+  async checkUpdate() {
+    const update = await check();
+    if (!update) return null;
+    pendingUpdate = update;
+    return { version: update.version, manual: (await invoke<string>('update_mode')) === 'manual' };
+  },
+  async installUpdate(onProgress) {
+    if (!pendingUpdate) throw new Error('No update to install');
+    let total = 0;
+    let done = 0;
+    await pendingUpdate.downloadAndInstall((e) => {
+      if (e.event === 'Started') total = e.data.contentLength ?? 0;
+      else if (e.event === 'Progress') { done += e.data.chunkLength; onProgress(total ? Math.min(1, done / total) : null); }
+    });
+    await relaunch();
+  },
 };
 
 export async function installTauriBridge(): Promise<void> {

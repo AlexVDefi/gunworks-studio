@@ -5,7 +5,7 @@ import { useProjectApi, useProjectSelector } from '../state/project-context';
 import { DOT_CLASS, STATIONS, STATUS_LABEL, gunProgress, gunStations, worstStatus } from './stations';
 import { Info } from './Info';
 import { Icon, IconBtn } from './icons';
-import { GunGlyph } from './GunGlyph';
+import { GunTypeIcon } from './GunTypeIcon';
 import { Dialog } from './Dialog';
 import { useGunThumb } from './use-gun-thumb';
 import { GUN_TYPE_RECIPES, recipeById } from '@core/model/recipes';
@@ -409,11 +409,10 @@ function AddGunModal({ onPick, onClose }: { onPick: (recipeId: string, name: str
               }}
             >
               <div style={{
-                color: on ? 'var(--accent)' : 'var(--muted)',
-                marginBottom: 7, display: 'flex', justifyContent: 'center',
-                transition: 'color 140ms ease',
+                marginBottom: 4, display: 'flex', justifyContent: 'center',
+                opacity: on ? 1 : 0.8, transition: 'opacity 140ms ease',
               }}>
-                <GunGlyph id={r.id} size={64} />
+                <GunTypeIcon id={r.id} size={64} />
               </div>
               <div style={{ fontSize: 13, fontWeight: 700, textAlign: 'center' }}>{r.label}</div>
             </button>

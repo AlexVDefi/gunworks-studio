@@ -1,6 +1,7 @@
 mod fsbridge;
 mod link;
 mod roots;
+mod update;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -8,6 +9,8 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(roots::Roots::default())
         .invoke_handler(tauri::generate_handler![
             fsbridge::grant_root,
@@ -22,6 +25,7 @@ pub fn run() {
             fsbridge::pz_write_file,
             link::link_dir,
             link::survivor_app,
+            update::update_mode,
         ])
         .run(tauri::generate_context!())
         .expect("error while running PZ Gunworks Studio");

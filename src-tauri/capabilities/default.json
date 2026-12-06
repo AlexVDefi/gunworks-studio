@@ -1,12 +1,14 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Folder picking and opening the exported mod folder. All file reads and writes go through this app's own commands, which enforce a user-granted root allowlist, so no fs plugin permission is granted here.",
+  "description": "Folder picking, opening the exported mod folder, and installing app updates. All file reads and writes go through this app's own commands, which enforce a user-granted root allowlist, so no fs plugin permission is granted here.",
   "windows": ["main"],
   "permissions": [
     "core:default",
     "dialog:default",
     "opener:default",
+    "updater:default",
+    "process:allow-restart",
     { "identifier": "opener:allow-open-url", "allow": [{ "url": "pz-survivor-studio://*" }] }
   ]
 }

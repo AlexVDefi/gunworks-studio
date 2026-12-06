@@ -1,6 +1,7 @@
 import { resolveBody } from '@core/scripts/character-core.js';
 import type { PackTabId, StationId } from '@core/validate/stations-shared';
 import { Icon, IconBtn } from './ui/icons';
+import { UpdateButton } from './ui/UpdateButton';
 import { converter } from './render/converter';
 import type { BodyInput } from './viewport/rig-engine';
 import { useCallback, useEffect, useState } from 'react';
@@ -513,6 +514,10 @@ function Header({ view, packOpen, packName, modId, gunName, canExport, onExport,
       ) : null}
 
       {showPack ? null : <div style={{ flex: 1 }} />}
+      <UpdateButton beforeInstall={async () => {
+        const onDisk = file.location.kind === 'folder' || file.location.kind === 'file';
+        if (onDisk && file.saveState === 'dirty') await file.saveNow();
+      }} />
       {showPack ? (
         <>
           <LinkJobsPill onOpenGun={onOpenGun} />
