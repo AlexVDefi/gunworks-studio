@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+
+STRICT=0
+PAYLOAD=""
+for a in "$@"; do
+    case "$a" in
+        --strict) STRICT=1 ;;
+        *)        PAYLOAD="$a" ;;
+    esac
+done
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+CONTENT="${PAYLOAD:-$ROOT/Contents}"
+ERRORS=0
+WARNS=0
+TAB="$(printf '\t')"
+
+err()  { echo "  [ERROR] $1"; ERRORS=$((ERRORS + 1)); }
+warn() { if [ "$STRICT" = "1" ]; then echo "  [ERROR] (strict) $1"; ERRORS=$((ERRORS + 1)); else echo "  [warn]  $1"; WARNS=$((WARNS + 1)); fi; }
+rel()  { echo "${1#"$ROOT"/}"; }
+
+if [ ! -d "$CONTENT" ]; then
+    echo "lint: no Contents/ folder at $CONTENT" >&2
+    exit 1
+fi
+
+echo "== pre-deploy lint: $(rel "$CONTENT") =="
+
+LUA=()
+while IFS= read -r -d '' f; do LUA+=("$f"); done < <(find "$CONTENT" -type f -name '*.lua' -print0)
+SCRIPTS=()
+while IFS= read -r -d '' f; do SCRIPTS+=("$f"); done < <(find "$CONTENT" -type f -path '*/scripts/*' -name '*.txt' -print0)
+TEXT=()
+while IFS= read -r -d '' f; do TEXT+=("$f"); done < <(find "$CONTENT" -type f \( -name '*.lua' -o -name '*.txt' -o -name '*.xml' -o -name 'mod.info' \) -print0)
+
+scan() {
+    local sev="$1" pat="$2" label="$3" f line
+    [ ${#LUA[@]} -gt 0 ] || return 0
+    for f in "${LUA[@]}"; do
+        while IFS= read -r line; do
+            case "$line" in *"lint:ignore"*) continue ;; esac
+            "$sev" "$label: $(rel "$f"):$line"
+        done < <(grep -nE "$pat" "$f" 2>/dev/null)
+    done
+}
+
+echo "-- banned Lua patterns"
+scan err '(^|[^A-Za-z0-9_.:])x?pcall[[:space:]]*\(' 'pcall/xpcall is banned'
+scan err '(^|[^A-Za-z0-9_.:])next[[:space:]]*\('   'next() is banned (not in PZ Kahlua)'
+scan err '(^|[^A-Za-z0-9_.:])ipairs[[:space:]]*\(' 'ipairs is banned (use a numeric for loop)'
+
+echo "-- formatting (style.md)"
+for f in "${LUA[@]}" "${SCRIPTS[@]}"; do
+    [ -n "$f" ] || continue
+    while IFS= read -r line; do
+        case "$line" in *"lint:ignore"*) continue ;; esac
+        err "tab character (use 4 spaces): $(rel "$f"):$line"
+    done < <(grep -n "$TAB" "$f" 2>/dev/null)
+done
+while IFS= read -r -d '' f; do
+    err "lua filename has extra dots (use a single .lua): $(rel "$f")"
+done < <(find "$CONTENT" -type f -name '*.*.lua' -print0)
+if [ ${#TEXT[@]} -gt 0 ]; then
+    for f in "${TEXT[@]}"; do
+        if [ "$(head -c 3 "$f" | od -An -tx1 | tr -d ' \n')" = "efbbbf" ]; then
+            err "UTF-8 BOM (save as UTF-8 without BOM): $(rel "$f")"
+        fi
+    done
+fi
+
+echo "-- style heuristics (advisory; --strict to enforce)"
+if [ ${#LUA[@]} -gt 0 ]; then
+    for f in "${LUA[@]}"; do
+        while IFS= read -r line; do
+            case "$line" in *"lint:ignore"*) continue ;; esac
+            warn "possible inlined conditional (style.md: only guard clauses may inline): $(rel "$f"):$line"
+        done < <(grep -nE '(^|[^A-Za-z0-9_])if .+ then .+[^[:space:]] end' "$f" 2>/dev/null | grep -vE 'then[[:space:]]+(return|break)([[:space:]]|$)')
+    done
+fi
+scan warn '(getDebug|getCell|getGameTime|getSandboxOptions|getPlayer|getWorld|getActivatedMods|getCore|getOnlinePlayers)[[:space:]]+and[[:space:]]+' 'existence guard on a guaranteed vanilla global (call it directly)'
+scan warn '[[:space:]]or[[:space:]]+(\{\}|0|nil)([[:space:]]|$|\))' 'fallback-value pattern (avoid "... or {}/0/nil" unless for init)'
+
+echo ""
+if [ "$ERRORS" -gt 0 ]; then
+    echo "lint FAILED: $ERRORS error(s), $WARNS warning(s)."
+    exit 1
+fi
+echo "lint passed: 0 errors, $WARNS warning(s)."
+exit 0

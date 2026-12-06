@@ -1,0 +1,16 @@
+* text=auto
+
+*.x         -text
+*.fbx       binary
+*.glb       binary
+*.gltf      -text
+*.png       binary
+*.ico       binary
+*.icns      binary
+*.wasm      binary
+*.pack      binary
+*.bank      binary
+*.ogg       binary
+*.wav       binary
+
+*.sh        text eol=lf

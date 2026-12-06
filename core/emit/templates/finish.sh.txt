@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -e
+
+VERSION="${1:?Usage: ./finish.sh <version> [\"patch note text\"]}"
+shift || true
+NOTE="${1:-}"
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+
+BRANCH="$(git rev-parse --abbrev-ref HEAD)"
+if [ "$BRANCH" = "main" ] || [ "$BRANCH" = "master" ]; then
+  echo "ERROR: on '$BRANCH'. Do the work on a feature/fix branch, then run finish from it." >&2
+  exit 1
+fi
+
+if [ -f "$ROOT/lint.sh" ]; then
+  echo ">> lint..."
+  bash "$ROOT/lint.sh" || { echo "ERROR: lint failed; fix before finishing." >&2; exit 1; }
+fi
+
+echo ">> Bumping modversion to $VERSION ..."
+while IFS= read -r -d "" mi; do
+  if grep -q "^modversion=" "$mi"; then
+    sed -i "s/^modversion=.*/modversion=$VERSION/" "$mi"
+  else
+    printf "\nmodversion=%s\n" "$VERSION" >> "$mi"
+  fi
+  echo "   $(printf "%s" "${mi#"$ROOT"/}")"
+done < <(find "$ROOT" -name mod.info -not -path "*/.git/*" -print0)
+
+PATCH_DIR="$ROOT/Steam/patch_notes"
+mkdir -p "$PATCH_DIR"
+PATCH="$PATCH_DIR/$VERSION.bbcode"
+if [ -n "$NOTE" ]; then
+  printf "%b\n" "$NOTE" > "$PATCH"
+  echo ">> Wrote $PATCH"
+elif [ ! -f "$PATCH" ]; then
+  echo "$VERSION" > "$PATCH"
+  echo ">> Stubbed $PATCH (edit it before publishing)."
+fi
+
+git add -A
+if git diff --cached --quiet; then
+  echo ">> Nothing new to commit; merging existing branch state."
+else
+  git commit -m "Release $VERSION"
+fi
+echo ">> Merging $BRANCH -> main ..."
+git checkout main
+git merge --no-ff "$BRANCH" -m "Merge $BRANCH (release $VERSION)"
+echo ""
+echo ">> Done. Now publish:  ./upload.sh $VERSION"

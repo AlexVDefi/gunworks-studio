@@ -1,0 +1,948 @@
+module Gunsmithing
+{
+    craftRecipe Gunsmithing_CrushCinnabarOre
+    {
+        time = 150,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        xpAward = Blacksmith:5,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.CinnabarOre],
+        }
+        outputs
+        {
+            item 2 Gunsmithing.CinnabarOre_Crushed,
+        }
+    }
+
+    craftRecipe Gunsmithing_CrushZincOre
+    {
+        time = 150,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        xpAward = Blacksmith:5,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.ZincOre],
+        }
+        outputs
+        {
+            item 2 Gunsmithing.ZincOre_Crushed,
+        }
+    }
+
+    craftRecipe Gunsmithing_CrushLeadOre
+    {
+        time = 150,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        xpAward = Blacksmith:5,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.LeadOre],
+        }
+        outputs
+        {
+            item 2 Gunsmithing.LeadOre_Crushed,
+        }
+    }
+
+    craftRecipe Gunsmithing_SmeltLeadIngot
+    {
+        time = 250,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:15,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 3 [Gunsmithing.LeadOre_Crushed],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.LeadIngot,
+        }
+    }
+
+    craftRecipe Gunsmithing_KnapFlintFlakes
+    {
+        time = 200,
+        timedAction = HammerStoneStanding,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        xpAward = FlintKnapping:15,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer;base:hammerstone;base:knappingtool] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.FlintNodule] mode:destroy flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 10 Gunsmithing.FlintFlake,
+        }
+    }
+
+    craftRecipe Gunsmithing_ForgeGunBarrel
+    {
+        time = 450,
+        Tags = PrimitiveForge,
+        timedAction = HammerMetalStanding,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:1,
+        NeedToBeLearn = false,
+        xpAward = Blacksmith:30,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 [Base.IronIngot;Base.SteelIngot],
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs;base:crudetongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Crafting_Barrel,
+        }
+    }
+
+    craftRecipe Gunsmithing_ForgeGunParts
+    {
+        time = 350,
+        Tags = PrimitiveForge,
+        timedAction = HammerMetalStanding,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:1,
+        NeedToBeLearn = false,
+        xpAward = Blacksmith:25,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.IronIngot;Base.SteelIngot],
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs;base:crudetongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 8 Gunsmithing.GunParts,
+        }
+    }
+
+    craftRecipe Gunsmithing_ForgeGunBands
+    {
+        time = 300,
+        Tags = PrimitiveForge,
+        timedAction = HammerMetalStanding,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:1,
+        NeedToBeLearn = false,
+        xpAward = Blacksmith:20,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.IronIngot;Base.SteelIngot],
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs;base:crudetongs] mode:keep flags[Prop2;MayDegradeLight],
+        }
+        outputs
+        {
+            item 6 Gunsmithing.GunBands,
+        }
+    }
+
+    craftRecipe Gunsmithing_CarveStock
+    {
+        time = 300,
+        timedAction = SharpenStakeWood,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Carving:1;Woodwork:2,
+        NeedToBeLearn = false,
+        xpAward = Carving:20,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 2 [Base.Plank;Base.WoodenStick2] flags[Prop2],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Crafting_Stock,
+        }
+    }
+
+    craftRecipe Gunsmithing_CarveRamrod
+    {
+        time = 150,
+        timedAction = SharpenStakeWood,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Carving:1,
+        NeedToBeLearn = false,
+        xpAward = Carving:5,
+        inputs
+        {
+            item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[Prop1;IsNotDull;MayDegradeLight],
+            item 1 [Base.TreeBranch2;Base.WoodenStick2;Base.LongStick] flags[Prop2;AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Musket1770_RamRod,
+        }
+    }
+
+    craftRecipe Gunsmithing_AssembleMusket1770
+    {
+        time = 500,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:2,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:2,
+        xpAward = Blacksmith:50,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.Crafting_Stock] flags[InheritCondition],
+            item 1 [Gunsmithing.Musket1770_RamRod],
+            item 1 [Gunsmithing.FlintFlake],
+            item 3 [Gunsmithing.GunBands],
+            item 2 [Gunsmithing.GunParts],
+            item 1 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Musket1770_Crafted,
+        }
+    }
+
+    craftRecipe Gunsmithing_AssembleKentuckyRifle
+    {
+        time = 550,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:3,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:3,
+        xpAward = Blacksmith:55,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.Crafting_Stock] flags[InheritCondition],
+            item 1 [Gunsmithing.Musket1770_RamRod],
+            item 1 [Gunsmithing.FlintFlake],
+            item 3 [Gunsmithing.GunBands],
+            item 2 [Gunsmithing.GunParts],
+            item 1 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.KentuckyRifle_Crafted,
+        }
+    }
+
+    craftRecipe Gunsmithing_AssembleMusket1855
+    {
+        time = 600,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:4,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:4,
+        xpAward = Blacksmith:60,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.Crafting_Stock] flags[InheritCondition],
+            item 1 [Gunsmithing.Musket1770_RamRod],
+            item 3 [Gunsmithing.GunBands],
+            item 2 [Gunsmithing.GunParts],
+            item 1 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Musket1855_Crafted,
+        }
+    }
+
+    craftRecipe Gunsmithing_Assemble1875Gun
+    {
+        time = 650,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:6,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:6,
+        xpAward = Blacksmith:70,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.Crafting_Stock] flags[InheritCondition],
+            item 2 [Gunsmithing.GunBands],
+            item 4 [Gunsmithing.GunParts],
+            item 1 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.1875Gun,
+        }
+    }
+
+    craftRecipe Gunsmithing_AssembleDoubleBarrelShotgun
+    {
+        time = 700,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:5,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:5,
+        xpAward = Blacksmith:65,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.Crafting_Stock] flags[InheritCondition],
+            item 1 [Gunsmithing.Musket1770_RamRod],
+            item 1 [Gunsmithing.FlintFlake],
+            item 3 [Gunsmithing.GunBands],
+            item 2 [Gunsmithing.GunParts],
+            item 2 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.DoubleBarrelFlintlockShotgun,
+        }
+    }
+
+    craftRecipe Gunsmithing_AssembleRemingtonArmy
+    {
+        time = 450,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:5,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:5,
+        xpAward = Blacksmith:55,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Plank;Base.WoodenStick2] mode:destroy,
+            item 2 [Gunsmithing.GunParts],
+            item 1 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.RemingtonArmy_Percussion,
+        }
+    }
+
+    craftRecipe Gunsmithing_AssembleColtWalkerPercussion
+    {
+        time = 450,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:5,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:5,
+        xpAward = Blacksmith:55,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Plank;Base.WoodenStick2] mode:destroy,
+            item 2 [Gunsmithing.GunParts],
+            item 1 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.ColtWalker_Percussion,
+        }
+    }
+
+    craftRecipe Gunsmithing_AssembleColtWalkerCartridge
+    {
+        time = 500,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:6,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:6,
+        xpAward = Blacksmith:60,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Plank;Base.WoodenStick2] mode:destroy,
+            item 3 [Gunsmithing.GunParts],
+            item 1 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.ColtWalker_Cartridge,
+        }
+    }
+
+    craftRecipe Gunsmithing_AssembleSchofield
+    {
+        time = 500,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:6,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:6,
+        xpAward = Blacksmith:60,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Base.Plank;Base.WoodenStick2] mode:destroy,
+            item 3 [Gunsmithing.GunParts],
+            item 1 [Gunsmithing.Crafting_Barrel] flags[IsHeadPart],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.SchofieldCartridge,
+        }
+    }
+
+    craftRecipe Gunsmithing_SmeltBrass
+    {
+        time = 300,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:15,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Base.CopperScrap;Base.CopperIngot],
+            item 2 [Gunsmithing.ZincOre_Crushed],
+        }
+        outputs
+        {
+            item 1 Base.BrassIngot,
+        }
+    }
+
+    craftRecipe Gunsmithing_ExtractSaltpeter
+    {
+        time = 250,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:5,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 3 [Base.Dung_Chicken;Base.Dung_Cow;Base.Dung_Pig;Base.Dung_Sheep;Base.CompostBag;Base.Fertilizer] mode:destroy,
+            item 1 [Base.GrassTuft;Base.GrassBag] mode:destroy,
+        }
+        outputs
+        {
+            item 2 Gunsmithing.Saltpeter,
+        }
+    }
+
+    craftRecipe Gunsmithing_MakeBlackPowder
+    {
+        time = 200,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:10,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 2 tags[base:charcoal],
+            item 1 [Gunsmithing.Saltpeter],
+        }
+        outputs
+        {
+            item 3 Base.GunPowder,
+        }
+    }
+
+    craftRecipe Gunsmithing_MakePercussionCaps
+    {
+        time = 200,
+        Tags = PrimitiveForge,
+        timedAction = HammerMetalStanding,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:15,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 [Base.BrassIngot],
+            item 1 [Gunsmithing.CinnabarOre_Crushed] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Gunsmithing.CapsPackage,
+        }
+    }
+
+    craftRecipe Gunsmithing_MakeBrassCasings
+    {
+        time = 250,
+        Tags = PrimitiveForge,
+        timedAction = HammerMetalStanding,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:20,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:3,
+        inputs
+        {
+            item 1 tags[base:hammer;base:clubhammer] mode:keep flags[Prop1;MayDegradeLight],
+            item 1 tags[base:tongs;base:crudetongs] mode:keep flags[Prop2;MayDegradeLight],
+            item 1 [Base.BrassIngot],
+        }
+        outputs
+        {
+            item 10 Gunsmithing.BrassCasing,
+        }
+    }
+
+    craftRecipe Gunsmithing_RipPagesFromBook
+    {
+        time = 60,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Base.Book;Base.ComicBook;Base.Journal;Base.Notebook] mode:destroy flags[Prop2],
+        }
+        outputs
+        {
+            item 4 Base.SheetPaper2,
+        }
+    }
+
+    craftRecipe Gunsmithing_CastMusketBall
+    {
+        time = 200,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:8,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Base.LeadPipe;Gunsmithing.LeadIngot],
+        }
+        outputs
+        {
+            item 10 Gunsmithing.MusketBall,
+        }
+    }
+
+    craftRecipe Gunsmithing_CastMusketBullet
+    {
+        time = 200,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:10,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Base.LeadPipe;Gunsmithing.LeadIngot],
+        }
+        outputs
+        {
+            item 10 Gunsmithing.MusketBullet,
+        }
+    }
+
+    craftRecipe Gunsmithing_CastRoundBall44
+    {
+        time = 200,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:1,
+        xpAward = Blacksmith:8,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Base.LeadPipe;Gunsmithing.LeadIngot],
+        }
+        outputs
+        {
+            item 15 Gunsmithing.RoundBall_44,
+        }
+    }
+
+    craftRecipe Gunsmithing_MakePaperCartridge
+    {
+        time = 120,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Aiming:1,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Base.GunPowder] mode:destroy,
+            item 1 [Base.SheetPaper2;Base.Newspaper;Base.Magazine] mode:destroy,
+        }
+        outputs
+        {
+            item 5 Gunsmithing.PaperCartridge,
+        }
+    }
+
+    craftRecipe Gunsmithing_MakePaperCartridgeBall
+    {
+        time = 150,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Aiming:1,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Base.GunPowder] mode:destroy,
+            item 1 [Base.SheetPaper2;Base.Newspaper;Base.Magazine] mode:destroy,
+            item 5 [Gunsmithing.MusketBall] mode:destroy,
+        }
+        outputs
+        {
+            item 5 Gunsmithing.PaperCartridge_Ball,
+        }
+    }
+
+    craftRecipe Gunsmithing_MakePaperCartridgeBullet
+    {
+        time = 150,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Aiming:1,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Base.GunPowder] mode:destroy,
+            item 1 [Base.SheetPaper2;Base.Newspaper;Base.Magazine] mode:destroy,
+            item 5 [Gunsmithing.MusketBullet] mode:destroy,
+        }
+        outputs
+        {
+            item 5 Gunsmithing.PaperCartridge_Bullet,
+        }
+    }
+
+    craftRecipe Gunsmithing_SeatBallInCartridge
+    {
+        time = 40,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Gunsmithing.PaperCartridge] mode:destroy,
+            item 1 [Gunsmithing.MusketBall] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Gunsmithing.PaperCartridge_Ball,
+        }
+    }
+
+    craftRecipe Gunsmithing_SeatBulletInCartridge
+    {
+        time = 40,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Gunsmithing.PaperCartridge] mode:destroy,
+            item 1 [Gunsmithing.MusketBullet] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Gunsmithing.PaperCartridge_Bullet,
+        }
+    }
+
+    craftRecipe Gunsmithing_PullBallFromCartridge
+    {
+        time = 40,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Gunsmithing.PaperCartridge_Ball] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Gunsmithing.PaperCartridge,
+            item 1 Gunsmithing.MusketBall,
+        }
+    }
+
+    craftRecipe Gunsmithing_PullBulletFromCartridge
+    {
+        time = 40,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 1 [Gunsmithing.PaperCartridge_Bullet] mode:destroy,
+        }
+        outputs
+        {
+            item 1 Gunsmithing.PaperCartridge,
+            item 1 Gunsmithing.MusketBullet,
+        }
+    }
+
+    craftRecipe Gunsmithing_MakeHandmadeCartridge
+    {
+        time = 200,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:5,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:5,
+        xpAward = Aiming:5,
+        inputs
+        {
+            item 5 [Gunsmithing.MusketBullet] mode:destroy,
+            item 5 [Gunsmithing.BrassCasing] mode:destroy,
+            item 2 [Base.GunPowder] mode:destroy,
+        }
+        outputs
+        {
+            item 5 Gunsmithing.HandmadeCartridge,
+        }
+    }
+
+    craftRecipe Gunsmithing_MakePistolCartridge
+    {
+        time = 200,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:5,
+        NeedToBeLearn = true,
+        AutoLearnAll = Blacksmith:5,
+        xpAward = Aiming:5,
+        inputs
+        {
+            item 5 [Gunsmithing.RoundBall_44] mode:destroy,
+            item 5 [Gunsmithing.BrassCasing] mode:destroy,
+            item 2 [Base.GunPowder] mode:destroy,
+        }
+        outputs
+        {
+            item 5 Gunsmithing.PistolCartridge,
+        }
+    }
+
+    craftRecipe Gunsmithing_StripLongarm
+    {
+        time = 300,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        xpAward = Blacksmith:10,
+        OnCreate = GunsmithingRecipeCode.stripFirearm,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.Musket1770;Gunsmithing.Musket1770_Crafted;Gunsmithing.KentuckyRifle;Gunsmithing.KentuckyRifle_Crafted;Gunsmithing.Musket1855;Gunsmithing.Musket1855_Crafted] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Crafting_Stock,
+            item 1 Gunsmithing.Crafting_Barrel,
+            item 1 Gunsmithing.Musket1770_RamRod,
+            item 1 Gunsmithing.GunBands,
+            item 1 Gunsmithing.GunParts,
+        }
+    }
+
+    craftRecipe Gunsmithing_Strip1875Gun
+    {
+        time = 300,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        xpAward = Blacksmith:10,
+        OnCreate = GunsmithingRecipeCode.stripFirearm,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.1875Gun] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Crafting_Stock,
+            item 1 Gunsmithing.Crafting_Barrel,
+            item 1 Gunsmithing.GunBands,
+            item 2 Gunsmithing.GunParts,
+        }
+    }
+
+    craftRecipe Gunsmithing_StripDoubleBarrel
+    {
+        time = 350,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        xpAward = Blacksmith:12,
+        OnCreate = GunsmithingRecipeCode.stripFirearm,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.DoubleBarrelFlintlockShotgun] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Crafting_Stock,
+            item 2 Gunsmithing.Crafting_Barrel,
+            item 1 Gunsmithing.Musket1770_RamRod,
+            item 1 Gunsmithing.GunBands,
+            item 1 Gunsmithing.GunParts,
+        }
+    }
+
+    craftRecipe Gunsmithing_StripRevolver
+    {
+        time = 250,
+        timedAction = Making,
+        Tags = InHandCraft,
+        category = Gunsmithing,
+        NeedToBeLearn = false,
+        xpAward = Blacksmith:8,
+        OnCreate = GunsmithingRecipeCode.stripFirearm,
+        inputs
+        {
+            item 1 tags[base:screwdriver] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.RemingtonArmy_Percussion;Gunsmithing.ColtWalker_Percussion;Gunsmithing.ColtWalker_Cartridge;Gunsmithing.SchofieldCartridge] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Gunsmithing.Crafting_Barrel,
+            item 1 Gunsmithing.GunParts,
+        }
+    }
+
+    craftRecipe Gunsmithing_SmeltGunBarrel
+    {
+        time = 300,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:2,
+        xpAward = Blacksmith:15,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 tags[base:tongs;base:crudetongs] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.Crafting_Barrel] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.IronBlock,
+            item 1 Base.IronChunk,
+        }
+    }
+
+    craftRecipe Gunsmithing_SalvageLongarm
+    {
+        time = 400,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:25,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 4 tags[base:charcoal],
+            item 1 tags[base:tongs;base:crudetongs] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.Musket1770;Gunsmithing.Musket1770_Crafted;Gunsmithing.KentuckyRifle;Gunsmithing.KentuckyRifle_Crafted;Gunsmithing.Musket1855;Gunsmithing.Musket1855_Crafted;Gunsmithing.1875Gun] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.IronIngot,
+            item 3 Base.IronChunk,
+        }
+    }
+
+    craftRecipe Gunsmithing_SalvageDoubleBarrel
+    {
+        time = 450,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:30,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 5 tags[base:charcoal],
+            item 1 tags[base:tongs;base:crudetongs] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.DoubleBarrelFlintlockShotgun] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 1 Base.IronIngot,
+            item 2 Base.IronBlock,
+            item 3 Base.IronChunk,
+        }
+    }
+
+    craftRecipe Gunsmithing_SalvageRevolver
+    {
+        time = 350,
+        Tags = PrimitiveFurnace,
+        category = Gunsmithing,
+        SkillRequired = Blacksmith:3,
+        xpAward = Blacksmith:20,
+        NeedToBeLearn = false,
+        inputs
+        {
+            item 3 tags[base:charcoal],
+            item 1 tags[base:tongs;base:crudetongs] mode:keep flags[MayDegradeLight],
+            item 1 [Gunsmithing.RemingtonArmy_Percussion;Gunsmithing.ColtWalker_Percussion;Gunsmithing.ColtWalker_Cartridge;Gunsmithing.SchofieldCartridge] mode:destroy flags[AllowDestroyedItem],
+        }
+        outputs
+        {
+            item 2 Base.IronBlock,
+            item 3 Base.IronChunk,
+        }
+    }
+}

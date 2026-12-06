@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -e
+
+VERSION="${1:?Usage: ./upload.sh <version> [--dry-run]}"
+shift || true
+DRY_RUN=0
+for a in "$@"; do [ "$a" = "--dry-run" ] && DRY_RUN=1; done
+
+MOD_TITLE="__TITLE__"
+WORKSHOP_ID=__WORKSHOP_ID__
+VISIBILITY=__VISIBILITY__
+TAGS="__TAGS__"
+MOD_FOLDER="__MOD_FOLDER__"
+
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+if [ -z "$STEAMUPLOADER" ]; then
+    echo "ERROR: \$STEAMUPLOADER is not set (path to the SteamUploader folder)." >&2
+    exit 1
+fi
+
+PATCH="$REPO_DIR/Steam/patch_notes/$VERSION.bbcode"
+[ -f "$PATCH" ] || { mkdir -p "$(dirname "$PATCH")"; echo "$VERSION" > "$PATCH"; echo ">> Stubbed missing patch note: $PATCH"; }
+
+STAGE_ROOT="$REPO_DIR/.upload-tmp"
+rm -rf "$STAGE_ROOT"
+STAGE="$STAGE_ROOT/Contents"
+mkdir -p "$STAGE"
+cp -r "$REPO_DIR/Contents/mods" "$STAGE/"
+find "$STAGE" -type f -name '*.zip' -delete 2>/dev/null || true
+echo ">> Assembled upload payload at: $STAGE/mods/$MOD_FOLDER"
+
+if [ -f "$REPO_DIR/lint.sh" ]; then
+    echo ">> Running pre-deploy lint..."
+    bash "$REPO_DIR/lint.sh" "$STAGE" || { echo "ERROR: pre-deploy lint failed; aborting upload." >&2; rm -rf "$STAGE_ROOT"; exit 1; }
+fi
+
+PREVIEW="$REPO_DIR/Steam/preview.png"
+DESC="$REPO_DIR/Steam/description.bbcode"
+
+winpath() { if command -v cygpath >/dev/null 2>&1; then cygpath -w "$1"; else echo "$1"; fi; }
+W_DESC="$(winpath "$DESC")"
+W_PATCH="$(winpath "$PATCH")"
+W_STAGE="$(winpath "$STAGE")"
+W_PREVIEW="$(winpath "$PREVIEW")"
+
+if [ -z "$WORKSHOP_ID" ] || [ "$WORKSHOP_ID" = "0" ]; then
+    ID_ARGS=(--new)
+    echo ">> No Workshop ID set -> creating a NEW workshop item (--new)."
+    echo ">> After upload, type the printed Workshop ID into the project's publishing settings and export again."
+else
+    ID_ARGS=(--workshopID "$WORKSHOP_ID")
+fi
+
+if [ "$DRY_RUN" = "1" ]; then
+    echo ""
+    echo "== DRY RUN - would run (from $STEAMUPLOADER): =="
+    echo "  SteamUploader --appID 108600 ${ID_ARGS[*]} \\"
+    echo "    --description \"$W_DESC\" --patchNote \"$W_PATCH\" \\"
+    echo "    -c \"$W_STAGE\" --preview \"$W_PREVIEW\" \\"
+    echo "    --title \"$MOD_TITLE\" --visibility $VISIBILITY --tags \"$TAGS\""
+    echo ""
+    echo "Payload tree:"; find "$STAGE" -maxdepth 4 -type d | sed "s#$STAGE_ROOT#.#"
+    rm -rf "$STAGE_ROOT"
+    exit 0
+fi
+
+cd "$STEAMUPLOADER"
+./SteamUploader --appID 108600 "${ID_ARGS[@]}" \
+    --description "$W_DESC" \
+    --patchNote "$W_PATCH" \
+    -c "$W_STAGE" \
+    --preview "$W_PREVIEW" \
+    --title "$MOD_TITLE" --visibility "$VISIBILITY" --tags "$TAGS"
+
+cd "$REPO_DIR"
+rm -rf "$STAGE_ROOT"
+echo ">> Done (version $VERSION) -> workshop item ${WORKSHOP_ID:-<new>}."
